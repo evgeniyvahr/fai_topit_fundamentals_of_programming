@@ -109,9 +109,9 @@ classDiagram
 Наследование между `Student` и `Submission` некорректно, потому что это разные сущности, одна сдача не может представлять всего студента.
 
 Инварианты, которые защищает каждый класс:
- - Submission: student_id и laboratory_id непустые, attempt > 0, 0 <= score <= 100
- - Student: student_id, name непустое, _submissions не изменяется снаружи, принадлежность сдачи
- - Course: course_id и title непустые, нет дубликатов студентов, сдача добавляется нужному студенту
+ - **Submission**: student_id и laboratory_id непустые, attempt > 0, 0 <= score <= 100
+ - **Student**: student_id, name непустое, _submissions не изменяется снаружи, принадлежность сдачи
+ - **Course**: course_id и title непустые, нет дубликатов студентов, сдача добавляется нужному студенту
 
 Работа стандартный функций:
 
