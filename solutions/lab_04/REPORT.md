@@ -53,4 +53,66 @@
 ### Практическое расширение
 <img width="641" height="358" alt="image" src="https://github.com/user-attachments/assets/55fd39f4-abe4-49dc-bcd0-02a6424ba5db" />
 
+# Задание 4
+<img width="1770" height="671" alt="image" src="https://github.com/user-attachments/assets/37c73edf-f043-4126-8e53-285df18058a3" />
+<img width="623" height="669" alt="image" src="https://github.com/user-attachments/assets/e8506f34-da12-4f25-bfd5-76c749db0728" />
 
+### Анализ архитектуры
+```mermaid
+classDiagram
+    class Submission {
+        +str student_id
+        +str laboratory_id
+        +int attempt
+        +float score
+        +str comment
+        +__post_init__()
+        +__eq__(other) bool
+        +__lt__(other) bool
+    }
+
+    class Student {
+        -str student_id
+        -str name
+        -list[Submission] _submissions
+        +__init__(student_id, name)
+        +from_full_name(student_id, full_name) Student
+        +is_valid_student_id(student_id) bool
+        +add_submission(submission)
+        +submissions tuple
+        +average_score float
+        +best_score(laboratory_id) float
+        +__len__() int
+        +__iter__() Iterator
+        +__repr__() str
+        +__str__() str
+    }
+
+    class Course {
+        -str course_id
+        -str title
+        -dict[str, Student] _students
+        +__init__(course_id, title)
+        +add_student(student)
+        +get_student(student_id) Student
+        +submit(submission)
+        +top_students(limit) list
+        +__contains__(student_id) bool
+        +__len__() int
+        +__iter__() Iterator
+    }
+
+    Student "1" *-- "0..*" Submission : композиция (владеет списком)
+    Course "1" *-- "0..*" Student : композиция (владеет словарём)
+```mermaid
+
+Наследование между `Student` и `Submission` некорректно, потому что это разные сущности, одна сдача не может представлять всего студента.
+
+Инварианты, которые защищает каждый класс:
+ - Submission: student_id и laboratory_id непустые, attempt > 0, 0 <= score <= 100
+ - Student: student_id, name непустое, _submissions не изменяется снаружи, принадлежность сдачи
+ - Course: course_id и title непустые, нет дубликатов студентов, сдача добавляется нужному студенту
+
+Работа стандартный функций:
+
+<img width="1756" height="208" alt="image" src="https://github.com/user-attachments/assets/943b3a50-7391-4c2f-85de-95b77f0105fb" />
