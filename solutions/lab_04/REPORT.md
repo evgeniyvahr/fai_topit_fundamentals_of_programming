@@ -131,10 +131,5 @@ classDiagram
 - **Протоколы Python:** использованы например при реализации ScoreView, потому что нужен общий интерфейс без жёсткой иерархии.
 
 ### Практическое расширение
-
-
-
-
-
-
+<img width="1028" height="696" alt="image" src="https://github.com/user-attachments/assets/ed9838bf-c425-403e-a8ae-9f23ee015db9" />
 
