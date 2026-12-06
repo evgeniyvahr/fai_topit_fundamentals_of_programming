@@ -34,6 +34,7 @@
 
 ### Практическое расширение
 <img width="635" height="114" alt="image" src="https://github.com/user-attachments/assets/de5f27c1-2b52-4e2d-82fc-395dd18737e7" />
+
 ### Вопросы для анализа
 1) Почему состояние обхода лучше хранить в отдельном объекте?
 
