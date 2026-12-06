@@ -116,3 +116,25 @@ classDiagram
 Работа стандартный функций:
 
 <img width="1756" height="208" alt="image" src="https://github.com/user-attachments/assets/943b3a50-7391-4c2f-85de-95b77f0105fb" />
+
+# Задание 5
+<img width="964" height="719" alt="image" src="https://github.com/user-attachments/assets/405f296c-7c6c-4d36-8046-d4bb221324ee" />
+<img width="967" height="784" alt="image" src="https://github.com/user-attachments/assets/afc2c7ba-eda9-4e7f-8577-4dbeaf9f060d" />
+<img width="972" height="744" alt="image" src="https://github.com/user-attachments/assets/ac91b4fc-dfbd-4d1b-be19-a87c1c8830f3" />
+<img width="964" height="742" alt="image" src="https://github.com/user-attachments/assets/a150e982-665c-4b35-869c-4dda251ebfb9" />
+<img width="930" height="743" alt="image" src="https://github.com/user-attachments/assets/8ae4fc13-6755-40a1-9667-c1d772931957" />
+<img width="886" height="782" alt="image" src="https://github.com/user-attachments/assets/747c9216-b70f-4455-b834-a4b6e7aae18a" />
+<img width="1758" height="79" alt="image" src="https://github.com/user-attachments/assets/d19f5272-dc4d-4f75-b9d3-1eded5452f1f" />
+
+- **Наследование:** использовано в реализации SubmissionEvent, AttendanceEvent, CommentEvent потому что это всё различные события, у них одинаковый контракт describe() и базовый класс Event
+- **Композиция:** использована в например в классе CourseJournal, у которого есть компонент list[Event] _events.
+- **Протоколы Python:** использованы например при реализации ScoreView, потому что нужен общий интерфейс без жёсткой иерархии.
+
+### Практическое расширение
+
+
+
+
+
+
+
