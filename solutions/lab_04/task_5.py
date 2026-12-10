@@ -4,17 +4,22 @@ from typing import Iterator, Protocol, runtime_checkable
 from task_4 import Course, Student, Submission
 
 
-class Event(ABC):
+class CourseEvent(ABC):
+    """Абстрактный базовый класс для событий в журнале курса."""
+
     def __init__(self, student_id: str) -> None:
         self.student_id: str = student_id
         self.timestamp: datetime = datetime.now()
 
     @abstractmethod
     def describe(self) -> str:
+        """Возвращает описание события."""
         ...
 
 
-class SubmissionEvent(Event):
+class SubmissionEvent(CourseEvent):
+    """Событие: сдача лабораторной работы."""
+
     def __init__(self, submission: Submission) -> None:
         super().__init__(submission.student_id)
         self.submission: Submission = submission
@@ -28,7 +33,9 @@ class SubmissionEvent(Event):
         )
 
 
-class AttendanceEvent(Event):
+class AttendanceEvent(CourseEvent):
+    """Событие: посещение занятия."""
+
     def __init__(self, student_id: str, topic: str) -> None:
         super().__init__(student_id)
         self.topic: str = topic
@@ -40,7 +47,9 @@ class AttendanceEvent(Event):
         )
 
 
-class CommentEvent(Event):
+class CommentEvent(CourseEvent):
+    """Событие: текстовый комментарий."""
+
     def __init__(self, student_id: str, text: str) -> None:
         super().__init__(student_id)
         self.text: str = text
@@ -53,12 +62,17 @@ class CommentEvent(Event):
 
 
 class CourseJournal:
+    """Журнал учебного курса.
+    Хранит события в порядке добавления, поддерживает итерацию,
+    индексацию и срезы."""
+
     def __init__(self, course: Course) -> None:
         self._course: Course = course
         self._events: list[Event] = []
 
-    def add_event(self, event: Event) -> None:
-        if not isinstance(event, Event):
+    def add_event(self, event: CourseEvent) -> None:
+        """Добавляет событие в журнал."""
+        if not isinstance(event, CourseEvent):
             raise TypeError("Ожидается объект Event.")
         if event.student_id not in self._course:
             raise ValueError(
@@ -67,15 +81,19 @@ class CourseJournal:
         self._events.append(event)
 
     def __len__(self) -> int:
+        """Количество событий в журнале."""
         return len(self._events)
 
-    def __iter__(self) -> Iterator[Event]:
+    def __iter__(self) -> Iterator[CourseEvent]:
+        """Итерация по событиям журнала."""
         return iter(self._events)
 
-    def __getitem__(self, index: int | slice) -> Event | list[Event]:
+    def __getitem__(self, index: int | slice) -> CourseEvent | list[CourseEvent]:
+        """Доступ по индексу или срезу."""
         return self._events[index]
 
-    def __contains__(self, event: Event) -> bool:
+    def __contains__(self, event: CourseEvent) -> bool:
+        """Проверка наличия события в журнале."""
         return event in self._events
 
     def __str__(self) -> str:
@@ -89,12 +107,12 @@ class CourseJournal:
             f"CourseJournal(course={self._course!r}, events_count={len(self._events)})"
         )
 
-    def events_for_student(self, student_id: str) -> Iterator[Event]:
+    def events_for_student(self, student_id: str) -> Iterator[CourseEvent]:
         for event in self._events:
             if event.student_id == student_id:
                 yield event
 
-    def events_by_type(self, event_type: type) -> Iterator[Event]:
+    def events_by_type(self, event_type: type) -> Iterator[CourseEvent]:
         for event in self._events:
             if isinstance(event, event_type):
                 yield event
@@ -117,7 +135,9 @@ class CourseJournal:
             "by_student": by_student,
         }
 
+
 def render_timeline(events) -> str:
+    """Формирует временную шкалу, вызывая describe() у каждого события."""
     lines = []
     for event in events:
         lines.append(event.describe())
@@ -126,13 +146,17 @@ def render_timeline(events) -> str:
 
 @runtime_checkable
 class ScoreView(Protocol):
+    """Протокол для объектов, предоставляющих доступ к баллам.
+    Объект должен поддерживать итерацию и возвращать числовые значения."""
     def __iter__(self) -> Iterator[float]:
         ...
 
 
 class SubmissionScoreView:
-    def __init__(self, events: list[Event]) -> None:
-        self._events: list[Event] = events
+    """Адаптер: извлекает только результаты событий-сдач.
+    Поддерживает итерацию по баллам."""
+    def __init__(self, events: list[CourseEvent]) -> None:
+        self._events: list[CourseEvent] = events
 
     def __iter__(self) -> Iterator[float]:
         for event in self._events:
@@ -140,7 +164,7 @@ class SubmissionScoreView:
                 yield event.submission.score
 
 
-class DeadlineEvent(Event):
+class DeadlineEvent(CourseEvent):
     def __init__(self, student_id: str, laboratory_id: str, deadline: datetime) -> None:
         super().__init__(student_id)
         self.laboratory_id: str = laboratory_id
@@ -154,11 +178,14 @@ class DeadlineEvent(Event):
 
 
 class FilteredJournalView:
+    """Представление журнала с фильтрацией событий.
+    Принимает журнал и предикат, возвращает только подходящие события.
+    Поддерживает повторный обход."""
     def __init__(self, journal: CourseJournal, predicate) -> None:
         self.journal: CourseJournal = journal
         self.predicate = predicate
 
-    def __iter__(self) -> Iterator[Event]:
+    def __iter__(self) -> Iterator[CourseEvent]:
         for event in self.journal:
             if self.predicate(event):
                 yield event
@@ -257,8 +284,11 @@ if __name__ == "__main__":
     print(f"Добавлено событие: {deadline.describe()}")
 
     print("\n=== Фильтрация через именованную функцию ===")
+
+
     def is_submission(event: Event) -> bool:
         return isinstance(event, SubmissionEvent)
+
 
     submission_view = FilteredJournalView(journal, is_submission)
     print(f"Количество сдач: {len(submission_view)}")
@@ -278,4 +308,3 @@ if __name__ == "__main__":
     print("Только комментарии:")
     for event in comment_view:
         print(f"  {event.describe()}")
-
