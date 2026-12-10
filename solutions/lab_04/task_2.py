@@ -1,4 +1,6 @@
 class StepRangeIterator:
+    """Итератор для StepRange.
+    Хранит текущее состояние обхода (ссылку на диапазон и текущее значение)."""
     def __init__(self, step_range: "StepRange") -> None:
         self._step_range = step_range
         self._current: int | None = step_range.start
@@ -20,7 +22,10 @@ class StepRangeIterator:
         self._current = value + sr.step
         return value
 
+
 class StepRange:
+    """Последовательность целых чисел с произвольным ненулевым шагом.
+    Сам объект не хранит список значений — они вычисляются лениво через итератор."""
     def __init__(self, start: int, stop: int, step: int) -> None:
         if step == 0:
             raise ValueError("Шаг не может быть нулевым")
