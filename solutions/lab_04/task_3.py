@@ -6,6 +6,7 @@ T = TypeVar("T")
 
 
 def read_measurements(lines):
+    """Преобразует непустые строки в вещественные числа."""
     for line in lines:
         stripped = line.strip()
         if stripped:
@@ -13,12 +14,14 @@ def read_measurements(lines):
 
 
 def filter_range(values, minimum: float, maximum: float):
+    """Пропускает только значения из закрытого диапазона."""
     for value in values:
         if minimum <= value <= maximum:
             yield value
 
 
 def moving_average(values, window_size: int):
+    """Выдает скользящее среднее для заданного размера окна."""
     if window_size <= 0:
         raise ValueError("Размер окна должен быть больше нуля")
     window = deque(maxlen=window_size)
@@ -29,6 +32,9 @@ def moving_average(values, window_size: int):
 
 
 def take(n, iterable):
+    """Берёт первые n элементов из iterable.
+    Если iterable содержит меньше n элементов, выдаёт всё, что есть.
+    Не преобразует источник в список."""
     if n < 0:
         raise ValueError("n не может быть отрицательным")
     count = 0
@@ -40,6 +46,9 @@ def take(n, iterable):
 
 
 def drop(n, iterable):
+    """Пропускает первые n элементов, выдаёт остальные.
+    Если iterable содержит меньше n элементов, не выдаёт ничего.
+    Не преобразует источник в список."""
     if n < 0:
         raise ValueError("n не может быть отрицательным")
     it = iter(iterable)
@@ -53,6 +62,9 @@ def drop(n, iterable):
 
 
 def batch(iterable, size):
+    """Группирует элементы iterable в кортежи фиксированного размера.
+    Последний пакет может содержать меньше элементов, если источник
+    не кратен size. Не преобразует источник в список."""
     if size <= 0:
         raise ValueError("Размер должен быть положительным")
     current: list[T] = []
