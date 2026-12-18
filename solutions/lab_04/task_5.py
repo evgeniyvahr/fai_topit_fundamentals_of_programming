@@ -33,7 +33,7 @@ class SubmissionEvent(CourseEvent):
         )
 
 
-class AttendanceEvent(CourseEvent):
+class Attendance(CourseEvent):
     """Событие: посещение занятия."""
 
     def __init__(self, student_id: str, topic: str) -> None:
@@ -68,12 +68,12 @@ class CourseJournal:
 
     def __init__(self, course: Course) -> None:
         self._course: Course = course
-        self._events: list[Event] = []
+        self._events: list[CourseEvent] = []
 
     def add_event(self, event: CourseEvent) -> None:
         """Добавляет событие в журнал."""
         if not isinstance(event, CourseEvent):
-            raise TypeError("Ожидается объект Event.")
+            raise TypeError("Ожидается объект CourseEvent.")
         if event.student_id not in self._course:
             raise ValueError(
                 f"Студент {event.student_id!r} не зарегистрирован на курсе."
