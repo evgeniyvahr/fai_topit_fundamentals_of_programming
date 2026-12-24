@@ -24,27 +24,27 @@ python -m pytest -v
 
 ## Список команд
 | Команда | Назначение |
-|---|---|
-| help | Справка по командам |
-|exit|Сохранить состояние и выйти|
-|student add <id> "<full_name>" <group>|зарегистрировать студента|
-|student list [id|name|group]|список студентов с сортировкой|
-|student show <id>|карточка студента|
-|student deactivate <id> / student activate <id>|смена активности|
-|student search <query>|поиск студента (без учёта регистра)|
-|lab add <id> "<title>" <max_score> <deadline> <tags>|создать лабораторную работу|
-|lab list / lab show <id> / lab search <query>|просмотр и поиск работ|
-|submit <student_id> <lab_id> <score> "<comment>"|зарегистрировать попытку|
-|submission accept <student_id> <lab_id> <attempt>|принять попытку|
-|submission reject <student_id> <lab_id> <attempt> "<comment>"|отклонить попытку|
-|history <student_id>|история попыток студента|
-|report student <student_id> / report group / report lab <lab_id> / report missing|отчёты|
-|top <n>|рейтинг студентов|
-|import students <path> / import submissions <path>|импорт из CSV|
-|export json <path> / export csv <path>|экспорт данных|
-|save|сохранить состояние|
-|snapshot create / snapshot restore / undo|снимки и отмена действий|
-|memory / memory profile|анализ памяти|
+|:---|:---|
+| `help` | Справка по командам |
+| `exit` |Сохранить состояние и выйти|
+| `student add <id> "<full_name>" <group>` | зарегистрировать студента |
+| `student list [id\name\group]` |список студентов с сортировкой|
+| `student show <id>` |карточка студента|
+| `student deactivate <id> / student activate <id>` |смена активности|
+| `student search <query>` |поиск студента (без учёта регистра)|
+| `lab add <id> "<title>" <max_score> <deadline> <tags>` |создать лабораторную работу|
+| `lab list / lab show <id> / lab search <query>` |просмотр и поиск работ|
+| `submit <student_id> <lab_id> <score> "<comment>"` |зарегистрировать попытку|
+| `submission accept <student_id> <lab_id> <attempt>` |принять попытку|
+| `submission reject <student_id> <lab_id> <attempt> "<comment>"` |отклонить попытку|
+| `history <student_id>` |история попыток студента|
+| `report student <student_id> / report group / report lab <lab_id> / report missing` |отчёты|
+| `top <n>` |рейтинг студентов|
+| `import students <path> / import submissions <path>` |импорт из CSV|
+| `export json <path> / export csv <path>` |экспорт данных|
+| `save` |сохранить состояние|
+| `snapshot create / snapshot restore / undo` |снимки и отмена действий|
+| `memory / memory profile` |анализ памяти|
 
 ## Форматы JSON и CSV
 ### JSON
