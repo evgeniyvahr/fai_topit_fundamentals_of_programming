@@ -19,7 +19,7 @@ python -m course_tracker
 
 ## Запуск тестов
 ```bash
-python -m pytest
+python -m pytest -v
 ```
 
 ## Список команд
